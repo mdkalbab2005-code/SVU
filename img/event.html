@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل فعاليات SVU - تفاصيل الفعالية</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+   /* =============================================
+   style.css - ملف التنسيق الرئيسي
+   دليل فعاليات جامعة SVU الافتراضية
+   ============================================= */
+
+/* --- استيراد خط Cairo من Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+/* --- المتغيرات اللونية للهوية البصرية --- */
+:root {
+  --navy:       #0a2540;      /* كحلي داكن - اللون الرئيسي */
+  --navy-mid:   #133a6b;      /* كحلي متوسط */
+  --navy-light: #1e5299;      /* كحلي فاتح */
+  --gold:       #c9a84c;      /* ذهبي - لون التمييز */
+  --gold-light: #f0c040;      /* ذهبي فاتح */
+  --white:      #ffffff;
+  --off-white:  #f5f7fa;
+  --gray-100:   #eef1f6;
+  --gray-300:   #c8d0dc;
+  --gray-500:   #7a8ba0;
+  --gray-700:   #3d4f66;
+  --text-dark:  #0a1f35;
+  --shadow-sm:  0 2px 8px rgba(10,37,64,0.10);
+  --shadow-md:  0 6px 24px rgba(10,37,64,0.15);
+  --shadow-lg:  0 12px 40px rgba(10,37,64,0.20);
+  --radius:     12px;
+  --radius-lg:  20px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* --- إعادة الضبط العام --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* =============================================
+   شريط التنقل (Navbar)
+   ============================================= */
+.svu-navbar {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  box-shadow: var(--shadow-md);
+}
+
+.svu-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--navy);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text .brand-name {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.brand-text .brand-sub {
+  color: var(--gray-300);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+/* روابط التنقل */
+.svu-navbar .nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 1.5rem 1rem !important;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.svu-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 50%;
+  left: 50%;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 3px 3px 0 0;
+  transition: var(--transition);
+}
+
+.svu-navbar .nav-link:hover,
+.svu-navbar .nav-link.active {
+  color: var(--gold) !important;
+}
+
+.svu-navbar .nav-link:hover::after,
+.svu-navbar .nav-link.active::after {
+  right: 0.5rem;
+  left: 0.5rem;
+}
+
+/* زر الهامبرغر */
+.navbar-toggler {
+  border: 1.5px solid var(--gold) !important;
+  padding: 6px 10px !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23c9a84c' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* =============================================
+   القسم الترحيبي / البانر
+   ============================================= */
+.hero-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 16px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.hero-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.hero-title span {
+  color: var(--gold);
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+/* =============================================
+   سلايدر الفعاليات البارزة
+   ============================================= */
+.slider-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.slide {
+  min-width: 100%;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  transition: transform 6s ease;
+}
+
+.slide.active .slide-bg {
+  transform: scale(1);
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,37,64,0.92) 0%, rgba(10,37,64,0.3) 60%, transparent 100%);
+}
+
+.slide-content {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  padding: 32px;
+  color: var(--white);
+}
+
+.slide-category {
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.slide-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  flex-wrap: wrap;
+}
+
+.slide-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* أزرار السلايدر */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.slider-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.slider-btn.prev { right: 16px; }
+.slider-btn.next { left: 16px; }
+
+/* نقاط السلايدر */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gray-300);
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  padding: 0;
+}
+
+.slider-dot.active {
+  background: var(--gold);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* =============================================
+   بطاقات الفعاليات
+   ============================================= */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.section-line {
+  width: 60px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin: 0 auto;
+}
+
+/* بطاقة الفعالية */
+.event-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: var(--transition);
+  border: 1px solid var(--gray-100);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-card-img {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--gray-100);
+}
+
+.event-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.event-card:hover .event-card-img img {
+  transform: scale(1.08);
+}
+
+.event-cat-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+}
+
+.cat-academic    { background: #e8f0fe; color: #1a56db; }
+.cat-cultural    { background: #fef3c7; color: #b45309; }
+.cat-sports      { background: #dcfce7; color: #15803d; }
+.cat-tech        { background: #f3e8ff; color: #7c3aed; }
+.cat-workshop    { background: #ffe4e6; color: #be123c; }
+.cat-social      { background: #e0f2fe; color: #0369a1; }
+
+.event-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event-card-meta {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.event-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-card-meta i {
+  color: var(--gold);
+  width: 14px;
+  text-align: center;
+}
+
+.event-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =============================================
+   أزرار عامة
+   ============================================= */
+.btn-svu {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-svu:hover {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn-svu-outline {
+  background: transparent;
+  color: var(--gold);
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-svu-outline:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  border: 2px solid var(--navy);
+  border-radius: 50px;
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.btn-navy:hover {
+  background: var(--navy-mid);
+  border-color: var(--navy-mid);
+  color: var(--white);
+}
+
+/* =============================================
+   الإحصاءات / أرقام
+   ============================================= */
+.stats-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  padding: 60px 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* =============================================
+   قسم الفلترة
+   ============================================= */
+.filter-bar {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-100);
+  margin-bottom: 32px;
+}
+
+.filter-label {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.filter-btn {
+  border: 1.5px solid var(--gray-300);
+  background: var(--white);
+  color: var(--gray-700);
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.filter-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+/* =============================================
+   تفاصيل الفعالية
+   ============================================= */
+.event-detail-hero {
+  background: var(--navy);
+  padding: 60px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-detail-img {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+  height: 380px;
+}
+
+.event-detail-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  border: 1px solid var(--gray-100);
+  position: sticky;
+  top: 100px;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(201,168,76,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.info-text strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.info-text span {
+  font-size: 0.9rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* =============================================
+   فريق العمل (About)
+   ============================================= */
+.team-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px solid var(--gray-100);
+  transition: var(--transition);
+  height: 100%;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+}
+
+.team-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--gold);
+  border: 3px solid var(--gold);
+}
+
+.team-name {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.team-id {
+  font-size: 0.78rem;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.team-role {
+  display: inline-block;
+  background: rgba(201,168,76,0.12);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 50px;
+}
+
+/* =============================================
+   نموذج الاتصال
+   ============================================= */
+.contact-form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 40px;
+  border: 1px solid var(--gray-100);
+}
+
+.form-label {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+  border: 1.5px solid var(--gray-300);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  transition: var(--transition);
+  background: var(--off-white);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  background: var(--white);
+  outline: none;
+}
+
+.form-control.is-valid  { border-color: #15803d; }
+.form-control.is-invalid { border-color: #be123c; }
+
+.invalid-feedback {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #be123c;
+}
+
+.valid-feedback {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.contact-info-card {
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  color: var(--white);
+  height: 100%;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.contact-info-item:last-child {
+  border-bottom: none;
+}
+
+.contact-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(201,168,76,0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.contact-text strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.contact-text span {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.88rem;
+}
+
+/* =============================================
+   التذييل (Footer)
+   ============================================= */
+.svu-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.75);
+  padding: 48px 0 24px;
+  border-top: 3px solid var(--gold);
+}
+
+.footer-brand {
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.footer-desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.footer-heading {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links a::before {
+  content: '‹';
+  color: var(--gold);
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+  padding-right: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+  margin-top: 32px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.social-link {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: var(--transition);
+  font-size: 0.9rem;
+}
+
+.social-link:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* =============================================
+   عناصر مساعدة
+   ============================================= */
+/* شريط الصفحة الداخلية */
+.page-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  padding: 50px 0 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--off-white);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.page-header-title {
+  color: var(--white);
+  font-weight: 900;
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-header-breadcrumb .breadcrumb-item {
+  font-size: 0.85rem;
+}
+
+.page-header-breadcrumb .breadcrumb-item a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.page-header-breadcrumb .breadcrumb-item.active {
+  color: rgba(255,255,255,0.7);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: '›';
+  color: rgba(255,255,255,0.4);
+}
+
+/* بطاقات الميزات */
+.feature-card {
+  text-align: center;
+  padding: 32px 20px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-100);
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+
+/* شريط تحميل / حالة فارغة */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray-500);
+}
+
+.empty-state i {
+  font-size: 3rem;
+  color: var(--gray-300);
+  margin-bottom: 16px;
+}
+
+/* Toast إشعار */
+.svu-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  border-right: 4px solid var(--gold);
+  box-shadow: var(--shadow-lg);
+  z-index: 9999;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transform: translateX(-120%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  max-width: 320px;
+}
+
+.svu-toast.show {
+  transform: translateX(0);
+}
+
+/* =============================================
+   انيميشن عام
+   ============================================= */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   استجابة الشاشات الصغيرة
+   ============================================= */
+@media (max-width: 768px) {
+  .slide { height: 300px; }
+  .slide-title { font-size: 1.1rem; }
+  .contact-form-card { padding: 24px 16px; }
+  .contact-info-card { padding: 24px 16px; }
+  .info-card { position: static; }
+  .svu-navbar .nav-link { padding: 0.75rem 1rem !important; }
+  .svu-navbar .nav-link::after { display: none; }
+}
+
+@media (max-width: 576px) {
+  .hero-section { padding: 48px 0 40px; }
+  .stats-section { padding: 40px 0; }
+  .stat-number { font-size: 2rem; }
+}
+    </style>
+</head>
+<body>
+
+<!-- ===== شريط التنقل ===== -->
+<nav class="navbar navbar-expand-lg svu-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-logo">SVU</div>
+      <div class="brand-text">
+        <span class="brand-name">الجامعة السورية الافتراضية</span>
+        <span class="brand-sub">دليل الفعاليات</span>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link active" href="events.html"><i class="bi bi-calendar-event me-1"></i>الفعاليات</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle me-1"></i>عن الدليل</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i>اتصل بنا</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===== هيدر الفعالية بصورة خلفية ===== -->
+<section class="event-detail-hero">
+  <div class="container">
+    <!-- مسار التنقل -->
+    <nav class="mb-3">
+      <ol class="breadcrumb mb-0" style="font-size:0.85rem;">
+        <li class="breadcrumb-item"><a href="index.html" style="color:var(--gold);">الرئيسية</a></li>
+        <li class="breadcrumb-item"><a href="events.html" style="color:var(--gold);">الفعاليات</a></li>
+        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.7);">تفاصيل الفعالية</li>
+      </ol>
+    </nav>
+
+    <!-- صورة الفعالية -->
+    <div class="event-detail-img">
+      <img
+        src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=1200&q=80"
+        alt="محاضرة الذكاء الاصطناعي"
+      />
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== محتوى الفعالية ===== -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- العمود الرئيسي: وصف الفعالية -->
+      <div class="col-lg-8">
+
+        <!-- رأس الفعالية -->
+        <div class="bg-white rounded-3 shadow-sm p-4 mb-4 fade-up">
+          <div class="d-flex gap-2 mb-3 flex-wrap">
+            <span class="event-cat-badge cat-academic" style="position:static; font-size:0.78rem;">🎓 أكاديمي</span>
+            <span class="badge bg-success">مجاني</span>
+            <span class="badge" style="background:rgba(201,168,76,0.15); color:var(--gold); border:1px solid var(--gold);">مفتوح للتسجيل</span>
+          </div>
+
+          <h1 style="font-size:1.8rem; font-weight:900; color:var(--navy); line-height:1.3; margin-bottom:12px;">
+            محاضرة الذكاء الاصطناعي وتطبيقاته في الطب والعلوم الحياتية
+          </h1>
+
+          <div class="d-flex flex-wrap gap-3 text-muted" style="font-size:0.85rem;">
+            <span><i class="bi bi-calendar3 text-warning me-1"></i> الإثنين 15 يناير 2025</span>
+            <span><i class="bi bi-clock text-warning me-1"></i> 7:00 م - 9:00 م</span>
+            <span><i class="bi bi-people text-warning me-1"></i> 200 مقعد</span>
+            <span><i class="bi bi-eye text-warning me-1"></i> 1,240 مشاهدة</span>
+          </div>
+        </div>
+
+        <!-- وصف الفعالية -->
+        <div class="bg-white rounded-3 shadow-sm p-4 mb-4 fade-up">
+          <h2 style="font-size:1.2rem; font-weight:800; color:var(--navy); border-right:4px solid var(--gold); padding-right:12px; margin-bottom:16px;">
+            عن الفعالية
+          </h2>
+          <p style="color:var(--gray-700); line-height:1.9;">
+            تُعدّ هذه المحاضرة إحدى أبرز الفعاليات الأكاديمية التي تنظمها الجامعة السورية الافتراضية
+            في إطار سلسلة محاضرات "العلوم والمستقبل". تستضيف هذه الدورة نخبة من الخبراء المتخصصين
+            في مجالات الذكاء الاصطناعي والتعلم الآلي وتطبيقاتها الثورية في قطاع الرعاية الصحية.
+          </p>
+          <p style="color:var(--gray-700); line-height:1.9;">
+            ستغطي المحاضرة أحدث أبحاث الذكاء الاصطناعي في التشخيص الطبي، واكتشاف الأدوية،
+            وتحليل الصور الطبية باستخدام الشبكات العصبية العميقة. سيحصل المشاركون على فرصة
+            نادرة للتفاعل مع المتحدثين وطرح الأسئلة مباشرة.
+          </p>
+          <p style="color:var(--gray-700); line-height:1.9;">
+            تمنح هذه المحاضرة شهادة حضور معتمدة من الجامعة لجميع المسجلين الذين يحضرون
+            أكثر من 80% من وقت الجلسة.
+          </p>
+        </div>
+
+        <!-- محاور المحاضرة -->
+        <div class="bg-white rounded-3 shadow-sm p-4 mb-4 fade-up">
+          <h2 style="font-size:1.2rem; font-weight:800; color:var(--navy); border-right:4px solid var(--gold); padding-right:12px; margin-bottom:16px;">
+            محاور المحاضرة
+          </h2>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="d-flex gap-2 align-items-start">
+                <div style="width:28px; height:28px; background:rgba(201,168,76,0.15); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:0.75rem; font-weight:700;">01</div>
+                <p class="mb-0" style="font-size:0.88rem; color:var(--navy); font-weight:600;">مقدمة في الذكاء الاصطناعي والتعلم الآلي</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex gap-2 align-items-start">
+                <div style="width:28px; height:28px; background:rgba(201,168,76,0.15); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:0.75rem; font-weight:700;">02</div>
+                <p class="mb-0" style="font-size:0.88rem; color:var(--navy); font-weight:600;">تطبيقات AI في التشخيص الطبي</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex gap-2 align-items-start">
+                <div style="width:28px; height:28px; background:rgba(201,168,76,0.15); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:0.75rem; font-weight:700;">03</div>
+                <p class="mb-0" style="font-size:0.88rem; color:var(--navy); font-weight:600;">تحليل الصور الطبية بالشبكات العصبية</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex gap-2 align-items-start">
+                <div style="width:28px; height:28px; background:rgba(201,168,76,0.15); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:0.75rem; font-weight:700;">04</div>
+                <p class="mb-0" style="font-size:0.88rem; color:var(--navy); font-weight:600;">اكتشاف الأدوية باستخدام AI</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex gap-2 align-items-start">
+                <div style="width:28px; height:28px; background:rgba(201,168,76,0.15); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:0.75rem; font-weight:700;">05</div>
+                <p class="mb-0" style="font-size:0.88rem; color:var(--navy); font-weight:600;">أخلاقيات الذكاء الاصطناعي في الطب</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex gap-2 align-items-start">
+                <div style="width:28px; height:28px; background:rgba(201,168,76,0.15); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:0.75rem; font-weight:700;">06</div>
+                <p class="mb-0" style="font-size:0.88rem; color:var(--navy); font-weight:600;">جلسة أسئلة وأجوبة مفتوحة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- المتحدثون -->
+        <div class="bg-white rounded-3 shadow-sm p-4 fade-up">
+          <h2 style="font-size:1.2rem; font-weight:800; color:var(--navy); border-right:4px solid var(--gold); padding-right:12px; margin-bottom:16px;">
+            المتحدثون
+          </h2>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="d-flex gap-3 align-items-center p-3 rounded-2" style="background:var(--off-white);">
+                <div class="team-avatar" style="width:52px; height:52px; font-size:1.1rem; flex-shrink:0;">دخ</div>
+                <div>
+                  <div class="fw-bold" style="color:var(--navy); font-size:0.9rem;">د. خالد العمر</div>
+                  <div style="font-size:0.78rem; color:var(--gray-500);">أستاذ في علم البيانات - جامعة دمشق</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex gap-3 align-items-center p-3 rounded-2" style="background:var(--off-white);">
+                <div class="team-avatar" style="width:52px; height:52px; font-size:1.1rem; flex-shrink:0;">لم</div>
+                <div>
+                  <div class="fw-bold" style="color:var(--navy); font-size:0.9rem;">م. ليلى المصري</div>
+                  <div style="font-size:0.78rem; color:var(--gray-500);">مهندسة AI - شركة تقنية دولية</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /col-lg-8 -->
+
+      <!-- العمود الجانبي: معلومات التسجيل -->
+      <div class="col-lg-4 fade-up">
+        <div class="info-card">
+          <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy); margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--gold);">
+            <i class="bi bi-info-circle text-warning me-2"></i> معلومات الفعالية
+          </h3>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-calendar3"></i></div>
+            <div class="info-text">
+              <strong>التاريخ</strong>
+              <span>الإثنين 15 يناير 2025</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-clock"></i></div>
+            <div class="info-text">
+              <strong>الوقت</strong>
+              <span>7:00 م - 9:00 م (بتوقيت دمشق)</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-geo-alt"></i></div>
+            <div class="info-text">
+              <strong>المنصة</strong>
+              <span>Microsoft Teams</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-people"></i></div>
+            <div class="info-text">
+              <strong>المقاعد المتاحة</strong>
+              <span>147 من أصل 200</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-tag"></i></div>
+            <div class="info-text">
+              <strong>التكلفة</strong>
+              <span class="text-success fw-bold">مجاني 🎉</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-award"></i></div>
+            <div class="info-text">
+              <strong>الشهادة</strong>
+              <span>شهادة حضور معتمدة</span>
+            </div>
+          </div>
+
+          <!-- شريط التقدم -->
+          <div class="mt-3 mb-4">
+            <div class="d-flex justify-content-between mb-1" style="font-size:0.8rem;">
+              <span class="text-muted">نسبة الامتلاء</span>
+              <span class="fw-bold" style="color:var(--navy);">53 / 200</span>
+            </div>
+            <div class="progress" style="height:8px; border-radius:4px;">
+              <div class="progress-bar" style="width:26.5%; background:var(--gold);"></div>
+            </div>
+          </div>
+
+          <!-- زر التسجيل -->
+          <button class="btn-svu w-100 justify-content-center mb-2" style="border-radius:8px;" onclick="handleRegister()">
+            <i class="bi bi-person-plus"></i> سجّل الآن
+          </button>
+          <button class="btn-svu-outline w-100 justify-content-center" style="border-radius:8px; font-size:0.85rem;">
+            <i class="bi bi-share"></i> مشاركة الفعالية
+          </button>
+
+          <!-- ملاحظة -->
+          <p class="text-muted mt-3 mb-0" style="font-size:0.75rem; text-align:center;">
+            <i class="bi bi-info-circle me-1"></i>
+            ستصلك رابط الانضمام على بريدك الإلكتروني قبل ساعة من الفعالية
+          </p>
+        </div>
+      </div><!-- /col-lg-4 -->
+
+    </div><!-- /row -->
+
+    <!-- فعاليات ذات صلة -->
+    <div class="mt-5">
+      <div class="section-header text-start mb-4">
+        <div class="section-label">اقتراحات</div>
+        <h2 class="section-title">فعاليات مشابهة</h2>
+        <div class="section-line" style="margin:0;"></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 fade-up">
+          <a href="event.html" class="event-card">
+            <div class="event-card-img">
+              <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=600&q=80" alt="" loading="lazy" />
+              <span class="event-cat-badge cat-academic">أكاديمي</span>
+            </div>
+            <div class="event-card-body">
+              <h3 class="event-card-title">مؤتمر الابتكار والتكنولوجيا في التعليم 2025</h3>
+              <div class="event-card-meta">
+                <span><i class="bi bi-calendar3"></i> 15 مارس 2025</span>
+                <span><i class="bi bi-geo-alt"></i> Zoom</span>
+              </div>
+              <div class="event-card-footer">
+                <span class="badge bg-warning text-dark">قريباً</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <a href="event.html" class="event-card">
+            <div class="event-card-img">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="" loading="lazy" />
+              <span class="event-cat-badge cat-tech">تقني</span>
+            </div>
+            <div class="event-card-body">
+              <h3 class="event-card-title">دورة تطوير تطبيقات الويب بـ React.js</h3>
+              <div class="event-card-meta">
+                <span><i class="bi bi-calendar3"></i> كل سبت</span>
+                <span><i class="bi bi-geo-alt"></i> Zoom</span>
+              </div>
+              <div class="event-card-footer">
+                <span class="badge bg-primary">مستمر</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <a href="event.html" class="event-card">
+            <div class="event-card-img">
+              <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=80" alt="" loading="lazy" />
+              <span class="event-cat-badge cat-workshop">ورشة عمل</span>
+            </div>
+            <div class="event-card-body">
+              <h3 class="event-card-title">ورشة كتابة السيرة الذاتية الاحترافية</h3>
+              <div class="event-card-meta">
+                <span><i class="bi bi-calendar3"></i> 5 فبراير 2025</span>
+                <span><i class="bi bi-geo-alt"></i> Zoom</span>
+              </div>
+              <div class="event-card-footer">
+                <span class="badge bg-warning text-dark">مفتوح</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== التذييل ===== -->
+<footer class="svu-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">🎓 دليل فعاليات SVU</div>
+        <p class="footer-desc">منصة الجامعة السورية الافتراضية لاستعراض الفعاليات.</p>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">الصفحات</div>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="events.html">الفعاليات</a></li>
+          <li><a href="about.html">عن الدليل</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 دليل فعاليات الجامعة السورية الافتراضية</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+  /* تسجيل في الفعالية - محاكاة */
+  function handleRegister() {
+    const btn = event.currentTarget;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> جارٍ التسجيل...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<i class="bi bi-check-circle"></i> تم التسجيل بنجاح!';
+      btn.style.background = '#15803d';
+      btn.style.borderColor = '#15803d';
+    }, 1500);
+  }
+</script>
+</body>
+</html>
